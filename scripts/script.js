@@ -148,7 +148,6 @@ if (duelForm) {
             side.message.textContent = explanation;
         }
         side.help.hidden = !side.message.textContent.trim();
-        side.help.open = false;
     }
 
     function configurePicker(side, entries, id, defaultIndex, savedId) {

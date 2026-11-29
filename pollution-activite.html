@@ -19,10 +19,10 @@
                     <select hidden disabled aria-label="Activité" required>
                         <button type="button"><selectedcontent></selectedcontent></button>
                     </select>
-                    <details class="activity-help" hidden>
-                        <summary aria-label="Détails sur l’activité">?</summary>
-                        <div class="activity-message"></div>
-                    </details>
+                    <div class="activity-help" hidden>
+                        <button class="activity-help-trigger" type="button" aria-label="Détails sur l’activité" aria-describedby="activity-message-1">?</button>
+                        <div class="activity-message" id="activity-message-1" role="tooltip"></div>
+                    </div>
                 </div>
             </div>
             <section class="duel-side" aria-label="Côté gauche">
@@ -31,10 +31,10 @@
                     <select hidden disabled id="source-left" aria-label="Source d’électricité de gauche" required>
                         <button type="button"><selectedcontent></selectedcontent></button>
                     </select>
-                    <details class="activity-help" hidden>
-                        <summary aria-label="Détails sur la source de gauche">?</summary>
-                        <div class="activity-message"></div>
-                    </details>
+                    <div class="activity-help" hidden>
+                        <button class="activity-help-trigger" type="button" aria-label="Détails sur la source de gauche" aria-describedby="activity-message-2">?</button>
+                        <div class="activity-message" id="activity-message-2" role="tooltip"></div>
+                    </div>
                 </div>
                 <div class="duel-chart">
                     <div class="energy-bar" aria-hidden="true"></div>
@@ -48,10 +48,10 @@
                     <select hidden disabled id="source-right" aria-label="Source d’électricité de droite" required>
                         <button type="button"><selectedcontent></selectedcontent></button>
                     </select>
-                    <details class="activity-help" hidden>
-                        <summary aria-label="Détails sur la source de droite">?</summary>
-                        <div class="activity-message"></div>
-                    </details>
+                    <div class="activity-help" hidden>
+                        <button class="activity-help-trigger" type="button" aria-label="Détails sur la source de droite" aria-describedby="activity-message-3">?</button>
+                        <div class="activity-message" id="activity-message-3" role="tooltip"></div>
+                    </div>
                 </div>
                 <div class="duel-chart">
                     <div class="energy-bar" aria-hidden="true"></div>

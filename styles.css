@@ -267,7 +267,7 @@ body {
     height: clamp(32px, 6vw, 52px);
 }
 
-.pollution-activity .activity-help summary {
+.pollution-activity .activity-help-trigger {
     width: clamp(32px, 5vw, 42px);
     height: clamp(32px, 5vw, 42px);
     font-size: 1.15rem;
@@ -331,7 +331,7 @@ body {
     object-fit: contain;
 }
 
-.activity-help summary {
+.activity-help-trigger {
     display: grid;
     width: 32px;
     height: 32px;
@@ -341,19 +341,17 @@ body {
     background: #343a46;
     color: #fff;
     cursor: pointer;
+    padding: 0;
     font-weight: 800;
 }
 
-.activity-help summary:hover,
-.activity-help summary:focus-visible {
+.activity-help-trigger:hover,
+.activity-help-trigger:focus-visible {
     background: #20242d;
 }
 
-.activity-help summary::-webkit-details-marker {
-    display: none;
-}
-
 .activity-message {
+    visibility: hidden;
     position: absolute;
     z-index: 1;
     inset-inline-end: 0;
@@ -373,9 +371,9 @@ body {
     font-size: 1.1em;
 }
 
-.activity-help:hover::details-content,
-.activity-help:focus-within::details-content {
-    content-visibility: visible;
+.activity-help:hover .activity-message,
+.activity-help-trigger:focus-visible + .activity-message {
+    visibility: visible;
 }
 
 .activity-picker select {
@@ -678,6 +676,49 @@ body {
 
 .alex-energy-dialog small {
     color: #46546b;
+}
+
+.alex-time-energy {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-top: 12px;
+    text-align: left;
+    font-size: clamp(0.76rem, 2.5vw, 0.95rem);
+}
+
+.alex-time-energy th,
+.alex-time-energy td {
+    padding: 7px clamp(3px, 1.5vw, 12px);
+    border-bottom: 1px solid #edf0f5;
+    overflow-wrap: anywhere;
+}
+
+.alex-time-energy th:first-child {
+    width: 30%;
+}
+
+.alex-metric {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(3.6em, 40%);
+    gap: 5px;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.alex-metric-track {
+    display: block;
+    height: 12px;
+    border-radius: 3px;
+    background: #edf0f5;
+}
+
+.alex-metric-track span {
+    display: block;
+    width: var(--metric-width);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--activity-color);
 }
 
 .energy-segment-tooltip {

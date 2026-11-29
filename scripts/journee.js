@@ -75,6 +75,11 @@ const activityList = document.querySelector('#alex-activity-list');
 const aiList = document.querySelector('#alex-ai-list');
 const activityRow = document.querySelector('#alex-activity-row');
 const activityNumber = new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 1 });
+const comparisonRows = document.querySelector('#alex-time-energy-rows');
+const comparisonTemplate = document.querySelector('#alex-time-energy-row');
+const totals = [...activityTotals.values()];
+const maxMinutes = Math.max(1, ...totals.map(({ minutes }) => minutes));
+const maxEnergy = Math.max(1, ...totals.map(({ energy }) => energy));
 for (const [id, { name, energy, minutes }] of activityTotals) {
     const color = dayActivityColor(id);
     const block = document.createElement('span');
@@ -96,6 +101,16 @@ for (const [id, { name, energy, minutes }] of activityTotals) {
     row.querySelector('.day-activity-energy').textContent = `${activityNumber.format(energy)}\u00a0Wh`;
     const list = id.startsWith('IA-') ? aiList : activityList;
     list.append(row);
+
+    const comparison = comparisonTemplate.content.firstElementChild.cloneNode(true);
+    comparison.style.setProperty('--activity-color', color);
+    comparison.querySelector('th').textContent = name;
+    const [timeCell, energyCell] = comparison.querySelectorAll('.alex-metric');
+    timeCell.style.setProperty('--metric-width', `${minutes / maxMinutes * 100}%`);
+    energyCell.style.setProperty('--metric-width', `${energy / maxEnergy * 100}%`);
+    timeCell.lastElementChild.textContent = formatDayDuration(minutes);
+    energyCell.lastElementChild.textContent = row.querySelector('.day-activity-energy').textContent;
+    comparisonRows.append(comparison);
 }
 
 document.querySelector('#alex-ges-fill').style.width = totalEnergy > 0 ? '100%' : '0%';

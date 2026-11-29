@@ -90,6 +90,26 @@
                     </div>
                 </template>
             </section>
+            <section class="day-builder-section" aria-labelledby="alex-time-energy-title">
+                <h2 id="alex-time-energy-title">Temps et énergie par activité</h2>
+                <table class="alex-time-energy">
+                    <thead>
+                        <tr>
+                            <th scope="col">Activité</th>
+                            <th scope="col">Temps consacré</th>
+                            <th scope="col">Énergie consommée</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alex-time-energy-rows"></tbody>
+                </table>
+                <template id="alex-time-energy-row">
+                    <tr>
+                        <th scope="row"></th>
+                        <td><div class="alex-metric"><span class="alex-metric-track" aria-hidden="true"><span></span></span><span></span></div></td>
+                        <td><div class="alex-metric"><span class="alex-metric-track" aria-hidden="true"><span></span></span><span></span></div></td>
+                    </tr>
+                </template>
+            </section>
         </dialog>
     </main>
     <footer class="day-return day-builder-return">

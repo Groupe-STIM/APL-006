@@ -19,10 +19,10 @@
                     <select hidden disabled id="activity-left" aria-label="Activité de gauche" required>
                         <button type="button"><selectedcontent></selectedcontent></button>
                     </select>
-                    <details class="activity-help" hidden>
-                        <summary aria-label="Détails sur l’activité de gauche">?</summary>
-                        <div class="activity-message"></div>
-                    </details>
+                    <div class="activity-help" hidden>
+                        <button class="activity-help-trigger" type="button" aria-label="Détails sur l’activité de gauche" aria-describedby="activity-message-1">?</button>
+                        <div class="activity-message" id="activity-message-1" role="tooltip"></div>
+                    </div>
                 </div>
                 <div class="duel-chart">
                     <div class="energy-bar" aria-hidden="true"></div>
@@ -44,10 +44,10 @@
                     <select hidden disabled id="activity-right" aria-label="Activité de droite" required>
                         <button type="button"><selectedcontent></selectedcontent></button>
                     </select>
-                    <details class="activity-help" hidden>
-                        <summary aria-label="Détails sur l’activité de droite">?</summary>
-                        <div class="activity-message"></div>
-                    </details>
+                    <div class="activity-help" hidden>
+                        <button class="activity-help-trigger" type="button" aria-label="Détails sur l’activité de droite" aria-describedby="activity-message-2">?</button>
+                        <div class="activity-message" id="activity-message-2" role="tooltip"></div>
+                    </div>
                 </div>
                 <div class="duel-chart">
                     <div class="energy-bar" aria-hidden="true"></div>
