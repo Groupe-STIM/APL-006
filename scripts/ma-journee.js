@@ -4,7 +4,7 @@
         { id: 'WEB-03', label: 'YouTube', step: 15, max: 240 },
         { id: 'WEB-07', label: 'Roblox', step: 15, max: 240 },
         { id: 'WEB-06b', label: 'TikTok', step: 15, max: 240 },
-        { id: 'WEB-04a', label: 'WhatsApp — appel vidéo', step: 15, max: 180 },
+        { id: 'WEB-04a', label: 'Snapchat — appel vidéo', step: 15, max: 180 },
         { id: 'WEB-02', label: 'Netflix', step: 30, max: 240 },
         { id: 'IA-01', label: 'Poser des questions simples à l’IA', step: 1, max: 60, minutes: 1 },
         { id: 'IA-02', label: 'Générer des textes d’une page', step: 1, max: 15, minutes: 10 },

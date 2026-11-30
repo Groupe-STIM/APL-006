@@ -245,11 +245,17 @@ body {
 .pollution-activity {
     grid-column: 1 / -1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px 12px;
     margin-bottom: 12px;
     font-weight: 700;
+}
+
+.pollution-activity-energy {
+    margin: 0;
+    font-size: 1.15rem;
 }
 
 .pollution-activity .activity-picker {

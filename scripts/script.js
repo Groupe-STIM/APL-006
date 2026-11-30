@@ -187,6 +187,11 @@ if (duelForm) {
     const pollutionActivity = pollution
         ? configurePicker(picker(duelForm.querySelector('.pollution-activity')), activities, matchup[0], 0)
         : null;
+    if (pollution && duelNumber === 1 && matchup[0] === 'IA-04') {
+        const energy = duelForm.querySelector('.pollution-activity-energy');
+        energy.textContent = `(${numberFormat.format(pollutionActivity()[1])}\u00a0Wh)`;
+        energy.hidden = false;
+    }
     const choices = pollution ? electricitySources : activities;
     const sourceIds = pollution ? matchup.slice(1) : matchup;
     const selections = sides.map((side, index) =>
