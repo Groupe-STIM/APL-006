@@ -104,7 +104,8 @@ for (const [id, { name, energy, minutes }] of activityTotals) {
 
     const comparison = comparisonTemplate.content.firstElementChild.cloneNode(true);
     comparison.style.setProperty('--activity-color', color);
-    comparison.querySelector('th').textContent = name;
+    comparison.querySelector('.alex-comparison-activity span').textContent = name;
+    comparison.querySelector('.alex-comparison-activity img').src = activityIconPath(id);
     const [timeCell, energyCell] = comparison.querySelectorAll('.alex-metric');
     timeCell.style.setProperty('--metric-width', `${minutes / maxMinutes * 100}%`);
     energyCell.style.setProperty('--metric-width', `${energy / maxEnergy * 100}%`);

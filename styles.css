@@ -704,6 +704,19 @@ body {
     width: 30%;
 }
 
+.alex-comparison-activity {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.alex-comparison-activity img {
+    flex: none;
+    width: clamp(16px, 5vw, 24px);
+    height: clamp(16px, 5vw, 24px);
+    object-fit: contain;
+}
+
 .alex-metric {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(3.6em, 40%);
@@ -962,6 +975,12 @@ body {
     font-size: 0.84rem;
     font-weight: 800;
     white-space: nowrap;
+}
+
+.day-time-end {
+    display: block;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
 }
 
 .day-percent-inside .day-time-percent {
