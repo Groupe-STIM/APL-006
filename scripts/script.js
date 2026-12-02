@@ -48,7 +48,10 @@ function addIconOption(select, label, id, richSelect) {
         icon.className = 'activity-icon';
         icon.src = activityIconPath(id);
         icon.alt = '';
-        option.prepend(icon);
+        const text = document.createElement('span');
+        text.textContent = label;
+        option.textContent = '';
+        option.append(icon, text);
     }
     select.add(option);
 }
@@ -170,10 +173,22 @@ if (duelForm) {
         select.selectedIndex = savedIndex < 0 ? defaultIndex : savedIndex;
 
         const selection = () => entries[select.selectedIndex];
+        let nativeLabel;
+        if (preset && !richSelect) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'duel-native-choice';
+            nativeLabel = document.createElement('span');
+            nativeLabel.setAttribute('aria-hidden', 'true');
+            select.before(wrapper);
+            wrapper.append(nativeLabel, select);
+        }
 
         function updateSelection() {
             const activity = selection();
-            if (!richSelect) {
+            if (nativeLabel) {
+                nativeLabel.textContent = activity[0];
+                nativeLabel.style.setProperty('--activity-icon', `url("${activityIconPath(activity[3])}")`);
+            } else if (!richSelect) {
                 select.style.setProperty('--activity-icon', `url("${activityIconPath(activity[3])}")`);
             }
             updateHelp(side, activity);
