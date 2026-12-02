@@ -311,6 +311,7 @@ body {
 
 .duel-side {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     padding: clamp(8px, 3vw, 28px);
     border: 1px solid #d3d9e2;
@@ -396,6 +397,11 @@ body {
     font-weight: 700;
 }
 
+.duel-side .activity-picker select {
+    flex: 1 1 0;
+    width: 0;
+}
+
 @supports not ((appearance: base-select) and selector(::picker(select))) {
     .pollution-activity select {
         min-height: 56px;
@@ -427,6 +433,12 @@ body {
 
     .activity-picker select::picker(select) {
         max-width: calc(100vw - 24px);
+    }
+
+    .duel-side .activity-picker select::picker(select) {
+        box-sizing: border-box;
+        width: anchor-size(width);
+        max-width: anchor-size(width);
     }
 }
 
